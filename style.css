@@ -95,14 +95,14 @@
 	--sandstone: #8a6f48;
 	--clay: #9c6b4e;
 
-	--ink: #1a1612;
+	--ink: #303135;
 	--ink-dim: #6b6256;
 	--ink-ghost: #b3a895;
 
 	--glass-bg: rgba(255, 255, 255, 0.55);
 	--glass-bg-hover: rgba(255, 255, 255, 0.78);
-	--glass-border: rgba(26, 22, 18, 0.1);
-	--glass-border-strong: rgba(26, 22, 18, 0.16);
+	--glass-border: rgba(48, 49, 53, 0.1);
+	--glass-border-strong: rgba(48, 49, 53, 0.16);
 
 	--bg-grad: radial-gradient(
 			1200px 800px at 70% -10%,
