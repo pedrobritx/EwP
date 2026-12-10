@@ -12,7 +12,7 @@
 
 const PROFILE = {
 	name: "English with Pedro",
-	logo: "logo.png",
+	logo: "brand-logo.svg",
 	subtitle: {
 		pt: "Aulas de inglês online · Professor & Desenvolvedor",
 		en: "Online English Lessons · Teacher & Developer",
