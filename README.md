@@ -2,14 +2,14 @@
 
 A calm, scalable link-tree / home page for Pedro Brito: online English lessons,
 teaching tools, and translation software. Built as a zero-build static site and
-styled with the **Britx "Living Cosmos"** design system (warm accents) with a
+styled with the **English with Pedro** brand palette, with a
 light/dark theme that follows the visitor's system preference.
 
 ## Stack
 
 Plain HTML + CSS + JS. No build step, no dependencies to install — open
 `index.html` or deploy the folder anywhere static (GitHub Pages, Netlify, etc.).
-Fonts (Inter, IBM Plex Mono) and Bootstrap Icons load from CDNs.
+Fonts (Fraunces, Newsreader, JetBrains Mono) and Bootstrap Icons load from CDNs.
 
 ## File structure
 
@@ -19,7 +19,7 @@ Fonts (Inter, IBM Plex Mono) and Bootstrap Icons load from CDNs.
 | `data.js`    | **Single source of truth** — profile, primary CTA, and link sections.  |
 | `script.js`  | Renders `data.js`, plus theme/language toggles and ambient motion.      |
 | `style.css`  | Design tokens (dark + light) and all components.                        |
-| `logo.png`   | Logo / favicon / avatar / watermark.                                    |
+| `brand-logo.svg`   | Logo / favicon / avatar / watermark.                                    |
 
 ## Add or change a link
 
@@ -48,12 +48,12 @@ All text is bilingual via `{ pt, en }`. The active language persists in
 - Loads in the visitor's system theme (`prefers-color-scheme`); the header toggle
   overrides it and the choice persists in `localStorage`.
 - Tokens live in `:root`/`[data-theme="dark"]` and `[data-theme="light"]` in
-  `style.css`. The design system specifies dark tokens; the light palette is a
-  warm extension built from the same hues.
+  `style.css`. The primary Burgundy is `#892A35` in sRGB, sampled from the original red logo.
+  Paper, Gold, and Green support it. Dark mode uses a lighter Burgundy tint on small controls.
 
 ## Accessibility
 
-Semantic landmarks, keyboard-operable toggles, `--rain` focus rings, and a
+Semantic landmarks, keyboard-operable toggles, `--brand-accent` focus rings, and a
 `prefers-reduced-motion` fallback that quiets all animation.
 
 ## Run locally
