@@ -12,10 +12,9 @@
 	--midnight-3: #141d33;
 
 	/* Official Burgundy: use Pedro’s approved hex without profile conversion. */
-	--brand-burgundy: #7E3137;
-	--brand-burgundy-rgb: 126, 49, 55;
-	--brand-cta-hover: #75212b;
-	--brand-accent: #efadb5;
+	--brand-burgundy: #773636;
+	--brand-burgundy-rgb: 119, 54, 54;
+	--brand-accent: var(--brand-gold);
 	--brand-accent-wash: rgba(var(--brand-burgundy-rgb), 0.25);
 	--brand-paper: #f2ebdd;
 	--brand-gold: #b8924a;
@@ -387,7 +386,6 @@ body {
 	font-size: 1.05rem;
 }
 .btn-primary:hover {
-	background: var(--brand-cta-hover);
 	transform: translateY(-2px) scale(1.01);
 	box-shadow: 0 16px 40px rgba(var(--brand-burgundy-rgb), 0.45);
 }
