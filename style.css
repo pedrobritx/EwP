@@ -11,9 +11,9 @@
 	--midnight-2: #0f1526;
 	--midnight-3: #141d33;
 
-	/* Source: EwP logo-red.png, color-managed Display P3 to sRGB. */
-	--brand-burgundy: #892a35;
-	--brand-burgundy-rgb: 137, 42, 53;
+	/* Official Burgundy: use Pedro’s approved hex without profile conversion. */
+	--brand-burgundy: #7E3137;
+	--brand-burgundy-rgb: 126, 49, 55;
 	--brand-cta-hover: #75212b;
 	--brand-accent: #efadb5;
 	--brand-accent-wash: rgba(var(--brand-burgundy-rgb), 0.25);
