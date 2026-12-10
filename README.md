@@ -48,7 +48,7 @@ All text is bilingual via `{ pt, en }`. The active language persists in
 - Loads in the visitor's system theme (`prefers-color-scheme`); the header toggle
   overrides it and the choice persists in `localStorage`.
 - Tokens live in `:root`/`[data-theme="dark"]` and `[data-theme="light"]` in
-  `style.css`. The primary Burgundy is `#892A35` in sRGB, sampled from the original red logo.
+  `style.css`. The primary Burgundy is `#7E3137` as explicitly approved by Pedro.
   Paper, Gold, and Green support it. Dark mode uses a lighter Burgundy tint on small controls.
 
 ## Accessibility
