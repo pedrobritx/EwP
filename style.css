@@ -1,9 +1,9 @@
 /* ===========================================================================
-   English with Pedro — Living Cosmos (warm accents) + light/dark themes
+   English with Pedro — brand palette, light and dark themes
    Built on Pedro Brito's "Britx" design system.
    =========================================================================== */
 
-/* ---- Design tokens : DARK (default / Living Cosmos) ---------------------- */
+/* ---- Design tokens: Dark (default) -------------------------------------- */
 :root,
 [data-theme="dark"] {
 	/* Foundations */
@@ -11,11 +11,15 @@
 	--midnight-2: #0f1526;
 	--midnight-3: #141d33;
 
-	/* Accents */
-	--nebula: #3d4fd6;
-	--nebula-soft: #5b6de8;
-	--rain: #4db8c8;
-	--rain-soft: #6dcbda;
+	/* Source: EwP logo-red.png, color-managed Display P3 to sRGB. */
+	--brand-burgundy: #892a35;
+	--brand-burgundy-rgb: 137, 42, 53;
+	--brand-cta-hover: #75212b;
+	--brand-accent: #efadb5;
+	--brand-accent-wash: rgba(var(--brand-burgundy-rgb), 0.25);
+	--brand-paper: #f2ebdd;
+	--brand-gold: #b8924a;
+	--brand-green: #5e6b52;
 
 	/* Nature / warmth */
 	--moss: #4a8c5c;
@@ -34,18 +38,18 @@
 	--glass-border-strong: rgba(255, 255, 255, 0.14);
 	--glass-blur: 12px;
 
-	/* Page background gradient (midnight with a warm clay whisper) */
+	/* A subtle burgundy wash over the existing midnight background. */
 	--bg-grad: radial-gradient(
 			1200px 800px at 70% -10%,
-			rgba(61, 79, 214, 0.18),
+			rgba(var(--brand-burgundy-rgb), 0.22),
 			transparent 60%
 		),
-		radial-gradient(900px 700px at 0% 100%, rgba(156, 107, 78, 0.12), transparent 55%),
+		radial-gradient(900px 700px at 0% 100%, rgba(184, 146, 74, 0.10), transparent 55%),
 		linear-gradient(160deg, var(--midnight-2), var(--midnight));
 
-	--blob-1: #3d4fd6;
-	--blob-2: #4db8c8;
-	--blob-3: #9c6b4e;
+	--blob-1: var(--brand-burgundy);
+	--blob-2: var(--brand-green);
+	--blob-3: var(--brand-gold);
 	--blob-opacity: 0.45;
 	--watermark-opacity: 0.05;
 
@@ -53,8 +57,9 @@
 	--shadow-lift: 0 20px 44px rgba(10, 14, 26, 0.55);
 
 	/* Fonts */
-	--font-ui: "Inter", system-ui, sans-serif;
-	--font-mono: "IBM Plex Mono", "Fira Code", monospace;
+	--font-ui: "Newsreader", Georgia, serif;
+	--font-display: "Fraunces", Georgia, serif;
+	--font-mono: "JetBrains Mono", monospace;
 
 	/* Spacing scale */
 	--sp-1: 4px;
@@ -80,39 +85,37 @@
    The design system defines dark tokens only; this is a tasteful warm-light
    extension built from the same hues (sandstone paper, midnight ink). -------- */
 [data-theme="light"] {
-	--midnight: #f4f1ec;
+	--midnight: var(--brand-paper);
 	--midnight-2: #efe9e0;
 	--midnight-3: #ffffff;
 
-	--nebula: #3a45b8;
-	--nebula-soft: #4a57d0;
-	--rain: #2f8c9c;
-	--rain-soft: #3aa2b4;
+	--brand-accent: var(--brand-burgundy);
+	--brand-accent-wash: rgba(var(--brand-burgundy-rgb), 0.10);
 
 	--moss: #3f7a4f;
 	--sandstone: #8a6f48;
 	--clay: #9c6b4e;
 
-	--ink: #241f1a;
+	--ink: #1a1612;
 	--ink-dim: #6b6256;
 	--ink-ghost: #b3a895;
 
 	--glass-bg: rgba(255, 255, 255, 0.55);
 	--glass-bg-hover: rgba(255, 255, 255, 0.78);
-	--glass-border: rgba(36, 31, 26, 0.1);
-	--glass-border-strong: rgba(36, 31, 26, 0.16);
+	--glass-border: rgba(26, 22, 18, 0.1);
+	--glass-border-strong: rgba(26, 22, 18, 0.16);
 
 	--bg-grad: radial-gradient(
 			1200px 800px at 70% -10%,
-			rgba(58, 69, 184, 0.1),
+			rgba(var(--brand-burgundy-rgb), 0.09),
 			transparent 60%
 		),
-		radial-gradient(900px 700px at 0% 100%, rgba(156, 107, 78, 0.14), transparent 55%),
-		linear-gradient(160deg, #f7f3ec, #ece4d8);
+		radial-gradient(900px 700px at 0% 100%, rgba(184, 146, 74, 0.11), transparent 55%),
+		linear-gradient(160deg, var(--brand-paper), #e8dfcb);
 
-	--blob-1: #6d7be8;
-	--blob-2: #5fb8c8;
-	--blob-3: #c4a882;
+	--blob-1: var(--brand-burgundy);
+	--blob-2: var(--brand-green);
+	--blob-3: var(--brand-gold);
 	--blob-opacity: 0.3;
 	--watermark-opacity: 0.06;
 
@@ -160,6 +163,8 @@ body {
 	transition: opacity var(--dur-slow) var(--ease-organic), visibility var(--dur-slow);
 }
 #loader img {
+	background: var(--brand-paper);
+	padding: 10px;
 	width: 96px;
 	height: 96px;
 	border-radius: 28px;
@@ -297,8 +302,8 @@ body {
 	transition: all var(--dur-base) var(--ease-organic);
 }
 .lang-toggle span.active {
-	background: rgba(77, 184, 200, 0.16);
-	color: var(--rain);
+	background: var(--brand-accent-wash);
+	color: var(--brand-accent);
 }
 
 /* ---- Main layout --------------------------------------------------------- */
@@ -321,6 +326,8 @@ body {
 	margin-bottom: var(--sp-7);
 }
 .profile-logo {
+	background: var(--brand-paper);
+	padding: 10px;
 	width: 96px;
 	height: 96px;
 	border-radius: 50%;
@@ -335,7 +342,7 @@ body {
 	box-shadow: var(--shadow-lift);
 }
 .hero h1 {
-	font-family: var(--font-ui);
+	font-family: var(--font-display);
 	font-size: 1.7rem;
 	font-weight: 600;
 	letter-spacing: -0.02em;
@@ -365,14 +372,14 @@ body {
 	width: 100%;
 	padding: var(--sp-4);
 	border-radius: 999px;
-	background: linear-gradient(135deg, var(--nebula), var(--nebula-soft));
+	background: var(--brand-burgundy);
 	color: #fff;
 	font-family: var(--font-ui);
 	font-size: 0.98rem;
 	font-weight: 600;
 	text-decoration: none;
 	border: none;
-	box-shadow: 0 10px 30px rgba(61, 79, 214, 0.35);
+	box-shadow: 0 10px 30px rgba(var(--brand-burgundy-rgb), 0.35);
 	transition: transform var(--dur-fast) var(--ease-spring),
 		box-shadow var(--dur-base) var(--ease-organic);
 }
@@ -380,8 +387,9 @@ body {
 	font-size: 1.05rem;
 }
 .btn-primary:hover {
+	background: var(--brand-cta-hover);
 	transform: translateY(-2px) scale(1.01);
-	box-shadow: 0 16px 40px rgba(61, 79, 214, 0.45);
+	box-shadow: 0 16px 40px rgba(var(--brand-burgundy-rgb), 0.45);
 }
 .btn-primary:active {
 	transform: scale(0.98);
@@ -455,8 +463,8 @@ body {
 	width: 40px;
 	height: 40px;
 	border-radius: 12px;
-	background: rgba(77, 184, 200, 0.1);
-	color: var(--rain);
+	background: var(--brand-accent-wash);
+	color: var(--brand-accent);
 	font-size: 1.15rem;
 }
 .glass-btn .body {
@@ -481,7 +489,7 @@ body {
 	transition: transform var(--dur-base) var(--ease-spring), color var(--dur-base);
 }
 .glass-btn:hover .chev {
-	color: var(--rain);
+	color: var(--brand-accent);
 	transform: translateX(3px);
 }
 
@@ -492,7 +500,7 @@ body {
 	inset: 0;
 	background: radial-gradient(
 		500px circle at var(--x, 50%) var(--y, 50%),
-		rgba(109, 203, 218, 0.12),
+		rgba(var(--brand-burgundy-rgb), 0.12),
 		transparent 40%
 	);
 	opacity: 0;
@@ -508,7 +516,7 @@ body {
 	position: absolute;
 	top: var(--sp-2);
 	right: var(--sp-3);
-	background: var(--rain);
+	background: var(--brand-accent);
 	color: var(--midnight);
 	padding: 3px 8px;
 	border-radius: 999px;
@@ -550,7 +558,7 @@ body {
 
 /* ---- Accessibility ------------------------------------------------------- */
 :focus-visible {
-	outline: 2px solid var(--rain);
+	outline: 2px solid var(--brand-accent);
 	outline-offset: 3px;
 	border-radius: 8px;
 }
